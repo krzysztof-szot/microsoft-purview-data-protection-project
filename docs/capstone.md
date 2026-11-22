@@ -1,6 +1,6 @@
 # Baltic Finance guest access capstone
 
-**Execution status:** `PENDING`. DLP recovery and administrative closeout were verified. The retention lifecycle tests remain open. See the [test matrix](../tests/test-matrix.csv) for individual observations and the [runbook](runbook.md) for investigation steps.
+**Execution status:** `PASS`. DLP recovery, administrative closeout and all three retention lifecycle checks were verified. See the [test matrix](../tests/test-matrix.csv) for individual observations and the [runbook](runbook.md) for investigation steps.
 
 ## Acceptance cases
 
@@ -25,6 +25,9 @@
 | 2026-11-20 (local date) | RBK-01 | GUEST and authorized admin | `BFL-005.docx` reopened in **Viewing** and `BFL-021.docx` still opened through its retained link. The operator confirmed the DLP policy was **Off** with **Sync completed**. | [Guest recovery](../evidence/stage-04/01-RBK-01-guest-recovery-BFL-005.png) · [Policy and control readback](../evidence/README.md#rollback-verification) |
 | 2026-11-20 (local date) | CLS-01 | GUEST and authorized admin | The administrator revoked both test links after recovery verification. In the guest session both links returned **This link has been removed**. | [Pilot closure](../evidence/README.md#pilot-closure) |
 | 2026-11-20 (local date) | CLS-01 | Authorized admin | The auto-labeling pilot showed **Off**. Four sensitivity labels remained visible in the test library. Two trial readbacks displayed **Expires on**. | [Policy, label and billing readback](../evidence/README.md#pilot-closure) |
+| 2026-11-22 (local date) | RET-01 | PILOT | `RET-BFL-023.docx` showed `BFL Retain 30 Days v2` in the library's **Retention label** column. | [Applied label](../evidence/stage-03/03-RET-01-retention-label-applied.png) |
+| 2026-11-22 10:00 AM (SharePoint display) | RET-02 | PILOT | The Recycle Bin recorded user deletion of `RET-BFL-023.docx` from `Retention-Test`. | [User deletion](../evidence/stage-03/04-RET-02-recycle-bin-RET-BFL-023.png) |
+| 2026-11-22 (local date) | RET-03 | Site administrator | A retained `RET-BFL-023` copy was visible after the user deletion in the **Preservation Hold Library**. | [Preserved copy](../evidence/stage-03/05-RET-03-preservation-hold-library.png) |
 
 The original baseline links were unavailable by the first enforcement retest. The replacement links from `DLP-02` provide the comparison for `RBK-01`. The audit timestamp identifies the rule event. The guest's access results were observed separately.
 

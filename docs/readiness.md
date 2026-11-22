@@ -67,4 +67,4 @@ Move any milestone tied to asynchronous processing according to service observat
 
 - **Core SharePoint pilot:** Base subscription and per-user SharePoint plans verified. Named guest access and SharePoint scope availability in the DLP wizard were confirmed.
 - **Automatic labeling readiness (`LIC-03`):** `PASS`. The pilot add-on assignment and SharePoint wizard scope were verified. File-level automatic labeling is planned for Stage 3.
-- **Next action:** Verify that the manually applied sensitivity labels persist in SharePoint in Stage 01. The [test matrix](../tests/test-matrix.csv) records the completed Stage 0 checks.
+- **Lab outcome:** See the [capstone timeline](capstone.md#timeline) and [completed test matrix](../tests/test-matrix.csv) for the verified DLP, labeling and retention results.

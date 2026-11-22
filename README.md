@@ -30,7 +30,7 @@
 
 The capstone follows the **same guest account** from baseline access through enforcement and rollback. The rollback test reuses the two links from the enforcement test. An analyst correlates the policy match with the file and access attempt. A separate retention test checks whether SharePoint preserves a copy after a user deletes the live document.
 
-The [test matrix](tests/test-matrix.csv) records **23 PASS and 1 NOT_RUN**. The tuning and holdout evaluations are complete. Microsoft 365 Business Premium is the baseline for the core SharePoint scenario. The [readiness review](docs/readiness.md#advanced-labeling-entitlement-check) records the add-on assignment and the SharePoint scope check for service-side auto-labeling.
+The [test matrix](tests/test-matrix.csv) records **24 PASS**. The tuning and holdout evaluations are complete. Microsoft 365 Business Premium is the baseline for the core SharePoint scenario. The [readiness review](docs/readiness.md#advanced-labeling-entitlement-check) records the add-on assignment and the SharePoint scope check for service-side auto-labeling.
 
 ## Explore the Project
 
@@ -73,8 +73,9 @@ The [test matrix](tests/test-matrix.csv) records **23 PASS and 1 NOT_RUN**. The 
 | `AUTO-02` · Automatic labeling in SharePoint | The pilot policy labeled the fresh finance file and the neutral control was unlabeled in SharePoint | [Stage 03 screenshot 02](evidence/stage-03/02-AUTO-02-sharepoint-label-applied.png) |
 | `RET-01` · Retention label applied | SharePoint displayed `BFL Retain 30 Days v2` on the retention test file | [Stage 03 screenshot 03](evidence/stage-03/03-RET-01-retention-label-applied.png) |
 | `RET-02` · User deletion | The site Recycle Bin showed the deleted test file with `Retention-Test` as its original library | [Stage 03 screenshot 04](evidence/stage-03/04-RET-02-recycle-bin-RET-BFL-023.png) |
+| `RET-03` · Preserved copy | SharePoint showed the retained `RET-BFL-023` copy in the Preservation Hold Library after user deletion | [Stage 03 screenshot 05](evidence/stage-03/05-RET-03-preservation-hold-library.png) |
 
-The [capstone](docs/capstone.md) defines the evidence required for a policy match, guest denial, internal access, incident reconstruction and recovery.
+The [capstone](docs/capstone.md) records the policy match, guest denial, internal access, audit evidence, recovery and retention checks.
 
 ## Target Architecture
 
@@ -99,7 +100,7 @@ The primary DLP rule combines external sharing with a match on the contextual SI
 | 0 · Tenant readiness | Confirm base subscription, pilot accounts, guest baseline and SharePoint DLP availability | Complete |
 | 1 · Classification and labeling | Compare the two classifiers and test the frozen rule on the reserved files. Verify manually applied sensitivity labels in SharePoint | Complete |
 | 2 · DLP and triage | Simulate the rule, verify guest allow and deny outcomes, and correlate the policy signal | Complete |
-| 3 · Lifecycle controls | Verify preservation after deletion. Exercise service-side auto-labeling if the license permits | In progress |
+| 3 · Lifecycle controls | Verify service-side auto-labeling and preservation after user deletion | Complete |
 | 4 · Capstone and closure | Repeat the allow and deny cases, then verify recovery after policy withdrawal | Complete |
 
 ## Supporting Documentation

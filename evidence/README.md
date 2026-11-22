@@ -196,6 +196,8 @@ The portal-created label `BFL Retain 30 Days` displayed 29 days. After recreatio
 
 **RET-02 · PASS.** The pilot user deleted the labeled `RET-BFL-023.docx`. The site's **Recycle bin** showed the file with `RetentionTest` as its original library and displayed 10:00 AM on 22 November 2026 in **Date deleted**. Preservation is verified under `RET-03`. [Stage 03 screenshot 04](stage-03/04-RET-02-recycle-bin-RET-BFL-023.png)
 
+**RET-03 · PASS.** On 22 November 2026, the site administrator opened the **Preservation Hold Library** for `BFL-Purview-Pilot` and saw a retained copy with the `RET-BFL-023` filename prefix and a SharePoint-generated suffix. The copy was visible in the system library after the pilot user deleted the labeled file from `Retention-Test`. [Stage 03 screenshot 05](stage-03/05-RET-03-preservation-hold-library.png) · [SharePoint retention behavior](https://learn.microsoft.com/en-us/purview/retention-policies-sharepoint)
+
 ## Rollback verification
 
 **RBK-01 · PASS.** On 20 November 2026, the operator confirmed that the same guest and links from `DLP-02` still produced HTTP 403 for `BFL-005.docx` and view-only access to `BFL-021.docx`. The operator reported synchronization in progress after submitting the change to turn off `BFL SharePoint External Access`. A PowerShell readback confirmed `Mode: Disable` and `DistributionStatus: Pending`. A guest retest while distribution was pending still returned HTTP 403 for `BFL-005.docx` while `BFL-021.docx` opened. The guest later opened `BFL-005.docx` in **Viewing** using the retained enforcement link. The neutral `BFL-021.docx` still opened in **Viewing** using its retained link in the same guest session. The operator confirmed **Off** and **Sync completed** for `BFL SharePoint External Access`. [Stage 04 screenshot 01](stage-04/01-RBK-01-guest-recovery-BFL-005.png)
@@ -213,7 +215,7 @@ The portal-created label `BFL Retain 30 Days` displayed 29 days. After recreatio
 
 One initial closeout readback showed **Recurring billing: On** with a scheduled conversion to a paid subscription. The two final trial readbacks both showed **Expires on** in the recurring billing section. The supplied excerpts contained the expiry readbacks only. Assignment of the individual expiry dates to product names remains unverified. [Microsoft recurring billing guidance](https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/renew-your-subscription?view=o365-worldwide)
 
-## Captures to collect
+## Evidence capture checklist
 
 | Capture | What to show |
 | --- | --- |
