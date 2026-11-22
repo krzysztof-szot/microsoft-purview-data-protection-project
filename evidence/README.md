@@ -194,6 +194,8 @@ The portal-created label `BFL Retain 30 Days` displayed 29 days. After recreatio
 
 **RET-02 prerequisite.** In Records Management settings, **Allow users to delete items on SharePoint sites** was **On** under **Deleting content labeled for retention**. The deletion test follows file-level label verification in `RET-01`. [Retention behavior in SharePoint](https://learn.microsoft.com/en-us/purview/retention-policies-sharepoint)
 
+**RET-02 · PASS.** The pilot user deleted the labeled `RET-BFL-023.docx`. The site's **Recycle bin** showed the file with `RetentionTest` as its original library and displayed 10:00 AM on 22 November 2026 in **Date deleted**. Preservation is verified under `RET-03`. [Stage 03 screenshot 04](stage-03/04-RET-02-recycle-bin-RET-BFL-023.png)
+
 ## Rollback verification
 
 **RBK-01 · PASS.** On 20 November 2026, the operator confirmed that the same guest and links from `DLP-02` still produced HTTP 403 for `BFL-005.docx` and view-only access to `BFL-021.docx`. The operator reported synchronization in progress after submitting the change to turn off `BFL SharePoint External Access`. A PowerShell readback confirmed `Mode: Disable` and `DistributionStatus: Pending`. A guest retest while distribution was pending still returned HTTP 403 for `BFL-005.docx` while `BFL-021.docx` opened. The guest later opened `BFL-005.docx` in **Viewing** using the retained enforcement link. The neutral `BFL-021.docx` still opened in **Viewing** using its retained link in the same guest session. The operator confirmed **Off** and **Sync completed** for `BFL SharePoint External Access`. [Stage 04 screenshot 01](stage-04/01-RBK-01-guest-recovery-BFL-005.png)
